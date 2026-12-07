@@ -7,7 +7,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Timeout;
-
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.concurrent.TimeUnit;
@@ -17,6 +19,19 @@ import java.util.concurrent.TimeUnit;
 class HelloWordClassTest {
 
 	public static HelloWorldClass helloWorldClass;
+	
+	@ParameterizedTest
+	@ValueSource(strings = {"Hello", "World"})
+	public void MyParameterizedTest(String message) {
+		assertNotNull(message);
+	}
+	
+	@ParameterizedTest
+	@CsvSource({"Hello, 5", "World, 5", "test, 4"})
+	public void MySecondParameterizedTest(String word, int length) {
+		assertEquals(word.length(), length);
+	}
+	
 	
 	@BeforeAll
 	public static void SetUp() {
