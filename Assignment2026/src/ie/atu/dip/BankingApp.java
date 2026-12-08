@@ -16,6 +16,7 @@ import java.util.List;
 public class BankingApp {
 	
 	private AccountManagement accountManagement;
+	private LoanManagement loanManagement;
 		
 	public static void main(String[] args) {
 	    // Create a new banking application instance
@@ -35,27 +36,27 @@ public class BankingApp {
 	    System.out.println("Bob's balance: " + bank.accountManagement.getBalance("Bob")); // Should be 200
 
 	    
-	    /*
+	    
 	    // Test loan approval
-	    System.out.println("Approving a loan of 400 for Alice: " + bank.approveLoan("Alice", 400)); // Should return true
-	    System.out.println("Alice's loan: " + bank.getLoan("Alice")); // Should be 400
+	    System.out.println("Approving a loan of 400 for Alice: " + bank.loanManagement.approveLoan("Alice", 400)); // Should return true
+	    System.out.println("Alice's loan: " + bank.loanManagement.getLoan("Alice")); // Should be 400
 
 	    // Test loan repayment
-	    System.out.println("Repaying 200 of Alice's loan: " + bank.repayLoan("Alice", 200)); // Should return true
-	    System.out.println("Alice's remaining loan: " + bank.getLoan("Alice")); // Should be 200
+	    System.out.println("Repaying 200 of Alice's loan: " + bank.loanManagement.repayLoan("Alice", 200)); // Should return true
+	    System.out.println("Alice's remaining loan: " + bank.loanManagement.getLoan("Alice")); // Should be 200
 
 	    // Check total deposits in the bank
-	    System.out.println("Total deposits in the bank: " + bank.getTotalDeposits());
-	*/
+	    //System.out.println("Total deposits in the bank: " + bank.accountManagement.getTotalDeposits());
+	
 	}
 	
 	
   
-    
- 
     // Constructor to initialize the banking application
     public BankingApp() {
 	    this.accountManagement = new AccountManagement();
+	    this.loanManagement = new LoanManagement(accountManagement);
+
     }
     
 }

@@ -21,7 +21,7 @@ public class AccountManagement {
      * @param accountHolder The name of the account holder.
      * @return The Account object if found, otherwise null.
      */
-    private UserAccount findAccount(String accountHolder) {
+    public UserAccount findAccount(String accountHolder) {
         for (UserAccount account : accounts) {
             if (account.getAccountHolder().equals(accountHolder)) {
                 return account;
@@ -78,5 +78,14 @@ public class AccountManagement {
     public Double getBalance(String accountHolder) {
         UserAccount account = findAccount(accountHolder);
         return account != null ? account.getBalance() : null;
+    }
+    
+    
+    /**
+     * Gets the total deposits available in the bank.
+     * @return The total deposits.
+     */
+    public double getTotalDeposits() {
+        return totalDeposits;
     }
 }

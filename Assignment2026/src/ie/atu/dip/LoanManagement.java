@@ -4,13 +4,13 @@ import java.util.ArrayList;
 
 public class LoanManagement {
 
-	  
-    public LoanManagement() {
-       
+	private AccountManagement accountManagement;
+	
+	public LoanManagement(AccountManagement accountManagement) {
+        this.accountManagement = accountManagement;
     }
 	
-	
-	
+
 	/**
      * Approves a loan for an account holder.
      * @param accountHolder The name of the account holder.
@@ -18,7 +18,7 @@ public class LoanManagement {
      * @return True if the loan is approved, otherwise false.
      */
     public boolean approveLoan(String accountHolder, double loanAmount) {
-        UserAccount account = findAccount(accountHolder);
+        UserAccount account = accountManagement.findAccount(accountHolder);
         if (account == null || loanAmount > totalDeposits) return false;
         account.approveLoan(loanAmount);
         totalDeposits -= loanAmount;
@@ -32,21 +32,13 @@ public class LoanManagement {
      * @return True if the repayment is successful, otherwise false.
      */
     public boolean repayLoan(String accountHolder, double amount) {
-        UserAccount account = findAccount(accountHolder);
+        UserAccount account = accountManagement.findAccount(accountHolder);
         if (account == null || amount <= 0) return false;
         if (account.repayLoan(amount)) {
             totalDeposits += amount;
             return true;
         }
         return false;
-    }
-
-    /**
-     * Gets the total deposits available in the bank.
-     * @return The total deposits.
-     */
-    public double getTotalDeposits() {
-        return totalDeposits;
     }
 
  
@@ -57,7 +49,7 @@ public class LoanManagement {
      * @return The loan amount if the account exists, otherwise null.
      */
     public Double getLoan(String accountHolder) {
-        UserAccount account = findAccount(accountHolder);
+        UserAccount account = accountManagement.findAccount(accountHolder);
         return account != null ? account.getLoan() : null;
     }
 }
