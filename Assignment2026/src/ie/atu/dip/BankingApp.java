@@ -14,25 +14,28 @@ import java.util.List;
  * The program uses a list of Account objects to manage account data.
  */
 public class BankingApp {
-
+	
+	private AccountManagement accountManagement;
+		
 	public static void main(String[] args) {
 	    // Create a new banking application instance
 	    BankingApp bank = new BankingApp();
-	    AccountManagement accountManagment = new AccountManagement();
 	   
 
 	    // Add accounts
-	    accountManagment.addAccount("Alice", 1000);
-	    accountManagment.addAccount("Bob", 500);
+	    bank.accountManagement.addAccount("Alice", 1000);
+	    bank.accountManagement.addAccount("Bob", 500);
 
 	    // Test deposits
-	    System.out.println("Depositing 200 to Alice: " + bank.deposit("Alice", 200)); // Should return true
-	    System.out.println("Alice's balance: " + bank.getBalance("Alice")); // Should be 1200
+	    System.out.println("Depositing 200 to Alice: " + bank.accountManagement.deposit("Alice", 200)); // Should return true
+	    System.out.println("Alice's balance: " + bank.accountManagement.getBalance("Alice")); // Should be 1200
 
 	    // Test withdrawals
-	    System.out.println("Withdrawing 300 from Bob: " + bank.withdraw("Bob", 300)); // Should return true
-	    System.out.println("Bob's balance: " + bank.getBalance("Bob")); // Should be 200
+	    System.out.println("Withdrawing 300 from Bob: " + bank.accountManagement.withdraw("Bob", 300)); // Should return true
+	    System.out.println("Bob's balance: " + bank.accountManagement.getBalance("Bob")); // Should be 200
 
+	    
+	    /*
 	    // Test loan approval
 	    System.out.println("Approving a loan of 400 for Alice: " + bank.approveLoan("Alice", 400)); // Should return true
 	    System.out.println("Alice's loan: " + bank.getLoan("Alice")); // Should be 400
@@ -43,6 +46,7 @@ public class BankingApp {
 
 	    // Check total deposits in the bank
 	    System.out.println("Total deposits in the bank: " + bank.getTotalDeposits());
+	*/
 	}
 	
 	
@@ -51,67 +55,11 @@ public class BankingApp {
  
     // Constructor to initialize the banking application
     public BankingApp() {
-	    AccountManagement accountManagment = new AccountManagement();
+	    this.accountManagement = new AccountManagement();
     }
-
-
-
-    /**
-     * Approves a loan for an account holder.
-     * @param accountHolder The name of the account holder.
-     * @param loanAmount The loan amount.
-     * @return True if the loan is approved, otherwise false.
-     */
-    public boolean approveLoan(String accountHolder, double loanAmount) {
-        UserAccount account = findAccount(accountHolder);
-        if (account == null || loanAmount > totalDeposits) return false;
-        account.approveLoan(loanAmount);
-        totalDeposits -= loanAmount;
-        return true;
-    }
-
-    /**
-     * Repays a part of the loan for an account holder.
-     * @param accountHolder The name of the account holder.
-     * @param amount The repayment amount.
-     * @return True if the repayment is successful, otherwise false.
-     */
-    public boolean repayLoan(String accountHolder, double amount) {
-        UserAccount account = findAccount(accountHolder);
-        if (account == null || amount <= 0) return false;
-        if (account.repayLoan(amount)) {
-            totalDeposits += amount;
-            return true;
-        }
-        return false;
-    }
-
-    /**
-     * Gets the total deposits available in the bank.
-     * @return The total deposits.
-     */
-    public double getTotalDeposits() {
-        return totalDeposits;
-    }
-
-    /**
-     * Gets the balance of a specific account holder.
-     * @param accountHolder The name of the account holder.
-     * @return The balance if the account exists, otherwise null.
-     */
-    public Double getBalance(String accountHolder) {
-        UserAccount account = findAccount(accountHolder);
-        return account != null ? account.getBalance() : null;
-    }
-
-    /**
-     * Gets the loan amount of a specific account holder.
-     * @param accountHolder The name of the account holder.
-     * @return The loan amount if the account exists, otherwise null.
-     */
-    public Double getLoan(String accountHolder) {
-        UserAccount account = findAccount(accountHolder);
-        return account != null ? account.getLoan() : null;
-    }
+    
 }
 
+
+
+    

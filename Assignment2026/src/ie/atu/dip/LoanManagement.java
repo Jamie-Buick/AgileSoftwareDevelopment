@@ -1,7 +1,16 @@
 package ie.atu.dip;
 
+import java.util.ArrayList;
+
 public class LoanManagement {
 
+	  
+    public LoanManagement() {
+       
+    }
+	
+	
+	
 	/**
      * Approves a loan for an account holder.
      * @param accountHolder The name of the account holder.
@@ -53,4 +62,4 @@ public class LoanManagement {
     }
 }
 
-}
+
