@@ -18,11 +18,12 @@ public class BankingApp {
 	public static void main(String[] args) {
 	    // Create a new banking application instance
 	    BankingApp bank = new BankingApp();
+	    AccountManagement accountManagment = new AccountManagement();
 	   
 
 	    // Add accounts
-	    bank.addAccount("Alice", 1000);
-	    bank.addAccount("Bob", 500);
+	    accountManagment.addAccount("Alice", 1000);
+	    accountManagment.addAccount("Bob", 500);
 
 	    // Test deposits
 	    System.out.println("Depositing 200 to Alice: " + bank.deposit("Alice", 200)); // Should return true
@@ -47,71 +48,13 @@ public class BankingApp {
 	
   
     
-  
-    
-    // List to store all accounts in the banking application
-    private List<Account> accounts;
-    private double totalDeposits; // Tracks total deposits in the bank
-
+ 
     // Constructor to initialize the banking application
     public BankingApp() {
-        accounts = new ArrayList<>();
-        totalDeposits = 0;
+	    AccountManagement accountManagment = new AccountManagement();
     }
 
-    /**
-     * Helper method to find an account by account holder's name.
-     * @param accountHolder The name of the account holder.
-     * @return The Account object if found, otherwise null.
-     */
-    private Account findAccount(String accountHolder) {
-        for (Account account : accounts) {
-            if (account.getAccountHolder().equals(accountHolder)) {
-                return account;
-            }
-        }
-        return null;
-    }
 
-    /**
-     * Adds a new account with an initial deposit.
-     * @param accountHolder The name of the new account holder.
-     * @param initialDeposit The initial deposit amount.
-     */
-    public void addAccount(String accountHolder, double initialDeposit) {
-        accounts.add(new Account(accountHolder, initialDeposit));
-        totalDeposits += initialDeposit;
-    }
-
-    /**
-     * Deposits money into an account.
-     * @param accountHolder The name of the account holder.
-     * @param amount The deposit amount.
-     * @return True if the deposit is successful, otherwise false.
-     */
-    public boolean deposit(String accountHolder, double amount) {
-        Account account = findAccount(accountHolder);
-        if (account == null || amount <= 0) return false;
-        account.deposit(amount);
-        totalDeposits += amount;
-        return true;
-    }
-
-    /**
-     * Withdraws money from an account.
-     * @param accountHolder The name of the account holder.
-     * @param amount The withdrawal amount.
-     * @return True if the withdrawal is successful, otherwise false.
-     */
-    public boolean withdraw(String accountHolder, double amount) {
-        Account account = findAccount(accountHolder);
-        if (account == null || amount <= 0) return false;
-        if (account.withdraw(amount)) {
-            totalDeposits -= amount;
-            return true;
-        }
-        return false;
-    }
 
     /**
      * Approves a loan for an account holder.
@@ -120,7 +63,7 @@ public class BankingApp {
      * @return True if the loan is approved, otherwise false.
      */
     public boolean approveLoan(String accountHolder, double loanAmount) {
-        Account account = findAccount(accountHolder);
+        UserAccount account = findAccount(accountHolder);
         if (account == null || loanAmount > totalDeposits) return false;
         account.approveLoan(loanAmount);
         totalDeposits -= loanAmount;
@@ -134,7 +77,7 @@ public class BankingApp {
      * @return True if the repayment is successful, otherwise false.
      */
     public boolean repayLoan(String accountHolder, double amount) {
-        Account account = findAccount(accountHolder);
+        UserAccount account = findAccount(accountHolder);
         if (account == null || amount <= 0) return false;
         if (account.repayLoan(amount)) {
             totalDeposits += amount;
@@ -157,7 +100,7 @@ public class BankingApp {
      * @return The balance if the account exists, otherwise null.
      */
     public Double getBalance(String accountHolder) {
-        Account account = findAccount(accountHolder);
+        UserAccount account = findAccount(accountHolder);
         return account != null ? account.getBalance() : null;
     }
 
@@ -167,7 +110,7 @@ public class BankingApp {
      * @return The loan amount if the account exists, otherwise null.
      */
     public Double getLoan(String accountHolder) {
-        Account account = findAccount(accountHolder);
+        UserAccount account = findAccount(accountHolder);
         return account != null ? account.getLoan() : null;
     }
 }

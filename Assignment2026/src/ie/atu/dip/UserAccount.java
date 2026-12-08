@@ -1,6 +1,6 @@
 package ie.atu.dip;
 
-public class Account {
+public class UserAccount {
 
 	
   // Represents a single bank account with account holder name, balance, and loan amount
@@ -9,7 +9,7 @@ public class Account {
     private double loan;          // Outstanding loan amount
 
     // Constructor to create a new account
-    public Account(String accountHolder, double balance) {
+    public UserAccount(String accountHolder, double balance) {
         this.accountHolder = accountHolder;
         this.balance = balance;
         this.loan = 0;
@@ -53,6 +53,8 @@ public class Account {
         loan -= amount;
         return true;
     }
+    
+    
 }
 
 
