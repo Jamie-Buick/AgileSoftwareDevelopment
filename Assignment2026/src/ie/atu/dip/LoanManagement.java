@@ -19,9 +19,10 @@ public class LoanManagement {
      */
     public boolean approveLoan(String accountHolder, double loanAmount) {
         UserAccount account = accountManagement.findAccount(accountHolder);
-        if (account == null || loanAmount > totalDeposits) return false;
+        if (account == null || loanAmount > accountManagement.getTotalDeposits()) return false;
         account.approveLoan(loanAmount);
-        totalDeposits -= loanAmount;
+        //totalDeposits -= loanAmount;
+        accountManagement.setTotalDeposits(false, loanAmount);
         return true;
     }
 
@@ -35,7 +36,8 @@ public class LoanManagement {
         UserAccount account = accountManagement.findAccount(accountHolder);
         if (account == null || amount <= 0) return false;
         if (account.repayLoan(amount)) {
-            totalDeposits += amount;
+            //totalDeposits += amount;
+        	accountManagement.setTotalDeposits(true, amount);
             return true;
         }
         return false;

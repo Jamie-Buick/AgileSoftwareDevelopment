@@ -46,7 +46,7 @@ public class BankingApp {
 	    System.out.println("Alice's remaining loan: " + bank.loanManagement.getLoan("Alice")); // Should be 200
 
 	    // Check total deposits in the bank
-	    //System.out.println("Total deposits in the bank: " + bank.accountManagement.getTotalDeposits());
+	    System.out.println("Total deposits in the bank: " + bank.accountManagement.getTotalDeposits());
 	
 	}
 	

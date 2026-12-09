@@ -37,7 +37,8 @@ public class AccountManagement {
      */
     public void addAccount(String accountHolder, double initialDeposit) {
         accounts.add(new UserAccount(accountHolder, initialDeposit));
-        totalDeposits += initialDeposit;
+        //totalDeposits += initialDeposit;
+        setTotalDeposits(true, initialDeposit);
     }
 
     /**
@@ -50,7 +51,8 @@ public class AccountManagement {
         UserAccount account = findAccount(accountHolder);
         if (account == null || amount <= 0) return false;
         account.deposit(amount);
-        totalDeposits += amount;
+        //totalDeposits += amount;
+        setTotalDeposits(true, amount);
         return true;
     }
 
@@ -64,7 +66,8 @@ public class AccountManagement {
         UserAccount account = findAccount(accountHolder);
         if (account == null || amount <= 0) return false;
         if (account.withdraw(amount)) {
-            totalDeposits -= amount;
+            //totalDeposits -= amount;
+        	setTotalDeposits(false, amount);
             return true;
         }
         return false;
@@ -87,5 +90,18 @@ public class AccountManagement {
      */
     public double getTotalDeposits() {
         return totalDeposits;
+    }
+    
+    /**
+     * Sets the total deposits available in the bank.
+     * @param Amount to add to deposits.
+     */
+    public void setTotalDeposits(boolean add, double amount) {
+		if(add) {
+			totalDeposits += amount;
+		}else {
+			totalDeposits -= amount;
+		}
+    		
     }
 }
