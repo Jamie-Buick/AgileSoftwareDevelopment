@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AccountManagement {
-	
 
 	// List to store all accounts in the banking application
     private List<UserAccount> accounts;
@@ -94,7 +93,8 @@ public class AccountManagement {
     
     /**
      * Sets the total deposits available in the bank.
-     * @param Amount to add to deposits.
+     * @param add True to add, False to subtract to/ from totalDeposits.
+     * @param amount The value to add or subtract from deposits.
      */
     public void setTotalDeposits(boolean add, double amount) {
 		if(add) {
