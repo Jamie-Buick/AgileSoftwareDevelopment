@@ -44,7 +44,6 @@ public class LoanManagement {
     }
 
  
-
     /**
      * Gets the loan amount of a specific account holder.
      * @param accountHolder The name of the account holder.

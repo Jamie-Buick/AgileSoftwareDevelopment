@@ -40,7 +40,7 @@ public class UserAccount {
 	}
 
 	/**
-	 * Method to deposis money into the account by adding to balance variable.
+	 * Method to deposit money into the account by adding to balance variable.
 	 * @return void
 	 */ 
 	public void deposit(double amount) {
