@@ -4,6 +4,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class UserAccountTest {
 
@@ -52,11 +55,24 @@ class UserAccountTest {
 		assertEquals(200.0, account.getBalance());
 	}
 	
+	@ParameterizedTest
+	@CsvSource({
+		"50.0, true, 150.0",
+		"200.0, true, 0.0",
+		"250.0, false, 200.0"
+	})
+	void testDifferentWithdraws(double withdrawlAmount, boolean expectedStatus, double expectedBalance) {
+		boolean withdrawlStatus = account.withdraw(withdrawlAmount);
+		assertEquals(withdrawlStatus, expectedStatus);
+		assertEquals(expectedBalance, account.getBalance());
+	}
+
+	
 	@Test
 	void testSuccessfulRepayLoan() {
 		account.approveLoan(1000.0);
-		boolean replayementStatus = account.repayLoan(500.0);
-		assertTrue(replayementStatus);
+		boolean repayementStatus = account.repayLoan(500.0);
+		assertTrue(repayementStatus);
 		assertEquals(500.0, account.getLoan());
 	}
 	
