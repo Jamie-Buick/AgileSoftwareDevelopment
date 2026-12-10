@@ -7,8 +7,11 @@ import org.junit.platform.suite.api.SelectClasses;
 
 @Suite
 @SelectClasses({
-	UserAccountTest.class,
 	BankingAppTest.class,
+	UserAccountTest.class,
+	AccountManagementTest.class,
+	LoanManagementTest.class,
+	
 	
 })
 
