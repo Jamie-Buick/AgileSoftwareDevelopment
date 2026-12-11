@@ -2,15 +2,21 @@ package ie.atu.dip;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.junit.jupiter.params.provider.ValueSource;
 
 class UserAccountTest {
 
 	private UserAccount account;
+	
+	@BeforeAll
+	static void startMessage(){
+		System.out.println("Start of User Account Tests");
+	}
 	
 	@BeforeEach
     void setUp() {
@@ -83,6 +89,11 @@ class UserAccountTest {
 		boolean replayementStatus = account.repayLoan(1250.0);
 		assertFalse(replayementStatus);
 		assertEquals(1000.0, account.getLoan());
+	}
+	
+	@AfterAll
+	static void endMessage(){
+		System.out.println("End of User Account Tests");
 	}
 
 

@@ -1,6 +1,7 @@
 package ie.atu.dip;
 
 import org.junit.platform.suite.api.Suite;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.platform.suite.api.SelectClasses;
 
 
@@ -10,7 +11,7 @@ import org.junit.platform.suite.api.SelectClasses;
 	BankingAppTest.class,
 	UserAccountTest.class,
 	AccountManagementTest.class,
-	LoanManagementTest.class,
+	LoanManagementTest.class
 	
 	
 })
