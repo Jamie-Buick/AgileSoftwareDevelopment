@@ -1,5 +1,6 @@
 package ie.atu.dip;
 
+import static org.junit.Assert.assertFalse;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.AfterAll;
@@ -20,7 +21,6 @@ class LoanManagementTest {
 	}
 	
    
-	
 	@BeforeEach
     void setUp() {
 		accountManagement = new AccountManagement();
@@ -30,6 +30,21 @@ class LoanManagementTest {
 		loanManagement = new LoanManagement(accountManagement);
 		
 	}
+	
+	@Test
+	void testNullAccount() {
+		assertFalse(loanManagement.approveLoan(null, 500.0));
+		assertFalse(loanManagement.repayLoan(null, 500.0));
+		assertNull(loanManagement.getLoan(null));
+	}
+	
+	@Test
+	void testNullZeroNegativeAmounts() {
+		assertFalse(loanManagement.approveLoan("Alice", -100.0));
+		assertFalse(loanManagement.repayLoan("Alice", -100.0));
+		assertNull(loanManagement.getLoan(null));
+	}
+	
 	
 	@ParameterizedTest
 	@CsvSource({
@@ -43,7 +58,8 @@ class LoanManagementTest {
 		assertTrue(approved);
 	}
 	
-	
+
+
 	@Test
 	void testLoanDrainTotalDeposits() {
 		// Total deposits at 6000
@@ -58,6 +74,30 @@ class LoanManagementTest {
 		assertTrue(loanManagement.approveLoan("Jack", 1000.0));
 		assertEquals(0.0, accountManagement.getTotalDeposits());
 	}
+	
+	
+	@ParameterizedTest
+	@CsvSource({
+		"Alice, 500.0, 250.0, 250.0, 5750.0 ",
+		"John, 1500.0, 500.0, 1000.0, 5000.0",
+		"Jack, 1000.0, 100.0, 900.0, 5100.0 "
+		
+	})
+	void testSimpleRepayLoan(String accountHolder, double loanAmount, double repaymentAmount, double remainingBalanace, double totalDeposits) {
+		assertTrue(loanManagement.approveLoan(accountHolder, loanAmount));
+		assertTrue(loanManagement.repayLoan(accountHolder, repaymentAmount));
+		
+		assertEquals(remainingBalanace, loanManagement.getLoan(accountHolder));
+		assertEquals(totalDeposits, accountManagement.getTotalDeposits());
+
+	}
+	
+	@Test
+	void testRepaymentExceedsBalance() {
+		assertTrue(loanManagement.approveLoan("Alice", 5000.0 ));		
+		assertFalse(loanManagement.repayLoan("Alice", 6500.0));
+	}
+	
 	
 	
 	

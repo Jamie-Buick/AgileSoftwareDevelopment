@@ -19,7 +19,9 @@ public class LoanManagement {
      */
     public boolean approveLoan(String accountHolder, double loanAmount) {
         UserAccount account = accountManagement.findAccount(accountHolder);
-        if (account == null || loanAmount > accountManagement.getTotalDeposits()) return false;
+        if (account == null || loanAmount <= 0 || loanAmount > accountManagement.getTotalDeposits()) { // refactored this to not allow loans of zero or negative value.
+            return false;
+        }
         account.approveLoan(loanAmount);
         //totalDeposits -= loanAmount;
         accountManagement.setTotalDeposits(false, loanAmount);
