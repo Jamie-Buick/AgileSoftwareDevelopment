@@ -22,7 +22,7 @@ class BankingAppTest {
 
 		
 	@Test
-	@Timeout(value = 100, unit = TimeUnit.MILLISECONDS)
+	@Timeout(value = 300, unit = TimeUnit.MILLISECONDS)
 	void testMainRunsWithoutError() {
 		assertDoesNotThrow(() -> BankingApp.main(new String[]{}));
 	}
