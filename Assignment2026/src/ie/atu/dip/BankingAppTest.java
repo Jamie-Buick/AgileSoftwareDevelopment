@@ -7,8 +7,8 @@ import org.junit.jupiter.api.Test;
 class BankingAppTest {
 
 	@Test
-	void test() {
-		fail("Not yet implemented");
+	void testMainRunsWithoutError() {
+		assertDoesNotThrow(() -> BankingApp.main(new String[]{}));
 	}
 
 }
