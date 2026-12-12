@@ -35,7 +35,7 @@ class AccountManagementTest {
 		"Jamie, false"
 		
 	})
-	void testAccountLoopUp(String accountHolder, boolean expectedResult) {
+	void testAccountLookUp(String accountHolder, boolean expectedResult) {
 		UserAccount found = accountManagement.findAccount(accountHolder);
 		if (expectedResult) {
 			assertEquals(accountHolder, found.getAccountHolder());
@@ -44,12 +44,53 @@ class AccountManagementTest {
 		}
 	}
 	
+	@Test
+	void testNullAccount() {
+		assertFalse(accountManagement.deposit(null, 500.0));
+		assertFalse(accountManagement.withdraw(null, 500.0));
+		assertNull(accountManagement.getBalance(null));
+		
+	}
+	
+	@Test
+	void testZeroNegativeAmounts() {
+		assertFalse(accountManagement.deposit("Alice", -100.0));
+		assertFalse(accountManagement.withdraw("Alice", 0));
+	
+	}
+	
+	@ParameterizedTest
+	@CsvSource({
+		"Alice, 100.0, 1100.0",
+		"John, 300.0, 2300.0",
+		"Jack, 250.0, 3250.0",		
+	})
+	void testDeposit(String accountHolder, double depositAmount, double expectedBalance) {
+		assertTrue(accountManagement.deposit(accountHolder, depositAmount));
+		assertEquals(accountManagement.getBalance(accountHolder), expectedBalance);
+	}
+	
+	@ParameterizedTest
+	@CsvSource({
+		"Alice, 100.0, true, 900.0, 5900.0",
+		"John, 300.0, true, 1700.0, 5700.0",
+		"Jack, 250.0, true, 2750.0, 5750.0",
+		"Alice, 1500.0, false, 1000.0, 6000.0",
+		"John, -50.0, false, 2000.0, 6000.0",
+		"Jack, 0.0, false, 3000.0, 6000.0"
+	})
+	void testWithdrawal(String accountHolder, double withdrawalAmount, boolean expectedSuccess, double expectedBalance, double expectedTotalDeposits) {
 
+		boolean withdrawStatus = accountManagement.withdraw(accountHolder, withdrawalAmount);
+
+		assertEquals(expectedSuccess, withdrawStatus);
+		assertEquals(expectedBalance, accountManagement.getBalance(accountHolder), 0.001);
+		assertEquals(expectedTotalDeposits, accountManagement.getTotalDeposits(), 0.001);
+	}
+	
 	
 
-	
-	
-	
+
 
 	@AfterAll
 	static void endMessageLoan(){
