@@ -3,6 +3,9 @@ package ie.atu.dip;
 import static org.junit.Assert.assertFalse;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -13,13 +16,20 @@ import org.junit.jupiter.params.provider.CsvSource;
 class AccountManagementTest {
 
 	private AccountManagement accountManagement;
-
+	private static List<String> list = new ArrayList<>();
 	
 	@BeforeAll
 	static void startMessage(){
 		System.out.println("Start of Account Management Tests");
+		
 	}
-
+	
+	@BeforeAll
+	static void clearListBefore(){
+		list.clear();
+	}
+	
+	
 	@BeforeEach
     void setUp() {
 		accountManagement = new AccountManagement();
@@ -88,9 +98,19 @@ class AccountManagementTest {
 		assertEquals(expectedTotalDeposits, accountManagement.getTotalDeposits(), 0.001);
 	}
 	
+	@Test
+	void testNullAccountHolderInListThrowsNullPointerException() {
+		AccountManagement accountManagement = new AccountManagement();
+		accountManagement.addAccount(null, 100.0);
+		assertThrows(NullPointerException.class, () -> accountManagement.findAccount("Alice"));
+	}
 	
 
-
+	@AfterAll
+	static void clearListAfter(){
+		list.clear();
+	}
+	
 
 	@AfterAll
 	static void endMessageLoan(){

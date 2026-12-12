@@ -98,8 +98,11 @@ class LoanManagementTest {
 		assertFalse(loanManagement.repayLoan("Alice", 6500.0));
 	}
 	
-	
-	
+	@Test
+	void testNullAccountManagementThrowsNullPointerException() {
+		LoanManagement loanManagement = new LoanManagement(null);
+		assertThrows(NullPointerException.class, () -> loanManagement.approveLoan("Alice", 100.0));
+	}
 	
 	
 	@AfterAll

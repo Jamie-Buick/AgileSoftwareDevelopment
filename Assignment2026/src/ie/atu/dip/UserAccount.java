@@ -10,6 +10,9 @@ public class UserAccount {
 
 	// Constructor to create a new account
 	public UserAccount(String accountHolder, double balance) {
+		if (balance < 0) {
+			throw new IllegalArgumentException("Initial balance cannot be negative");
+		}
 		this.accountHolder = accountHolder;
 		this.balance = balance;
 		this.loan = 0;

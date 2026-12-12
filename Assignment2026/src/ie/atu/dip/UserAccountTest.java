@@ -91,6 +91,11 @@ class UserAccountTest {
 		assertEquals(1000.0, account.getLoan());
 	}
 	
+	@Test
+	void testNegativeBalanceThrowsIllegalArgumentException() {
+		assertThrows(IllegalArgumentException.class, () -> new UserAccount("Alice", -50.0));
+	}
+	
 	@AfterAll
 	static void endMessage(){
 		System.out.println("End of User Account Tests");
